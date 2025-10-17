@@ -1,0 +1,12 @@
+
+What changed
+•  models.py → now a thin wrapper exporting AfifLLMArgs and Transformer.
+•  New package: afif_llm/
+◦  modeling/: config.py, norms.py, rope.py, utils.py, attention.py, feedforward.py, block.py, transformer.py
+◦  data/: tokenizer.py (char-level), dataset.py
+•  New scripts: train.py, instruct_train.py, generation.py
+
+How to use
+•  Train (next-token): python train.py --data data.txt --epochs 1 --batch_size 8 --max_seq_len 256 --save checkpoint.pt
+•  Train (instruction JSONL): python instruct_train.py --data instruct.jsonl --epochs 1 --batch_size 8 --max_seq_len 512 --save sft_checkpoint.pt
+•  Generate: python generation.py --ckpt checkpoint.pt --prompt "Hello"
